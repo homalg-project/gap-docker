@@ -23,6 +23,9 @@ RUN    mkdir -p /home/gap/inst/ \
     #&& cd JupyterKernel \
     #&& python3 setup.py install --user
 
+## get the latest AutoDoc (links each test file to its source)
+RUN    cd /home/gap/.gap/pkg && git clone --depth 1 -vv https://github.com/gap-packages/AutoDoc.git
+
 ## workaround for until new digraphs version is released
 RUN    cd /home/gap/inst/gap-${GAP_VERSION}/ \
     && touch pkg/digraphs/gap/doc.g
